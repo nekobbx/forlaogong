@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Be My Valentine?</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <audio id="bgm" src="media/httpswwwyoutubecomwatchvhtvxxlodlya.mp3" loop></audio>
+  <main class="card postcard">
+    <div class="polaroid hero-polaroid" style="--tilt: -1.5deg">
+      <img src="IMG_2680.jpg" alt="Couple photo" />
+    </div>
+    <h1>Will you be my Valentine? 🥹</h1>
+    <div class="button-row" id="buttonRow">
+      <button id="yesBtn" class="btn yes">Yes</button>
+      <button id="noBtn" class="btn no" aria-label="No">No</button>
+    </div>
+  </main>
+
+  <div class="message" id="message" role="alert" aria-live="polite">
+    <div class="message-card">
+      <img src="media/cute-bear-kiss.gif" alt="Cute bear kiss" class="message-gif" />
+      <p class="message-text">Awwww I knew you will! Wise choice hehehehhee</p>
+      <button id="continueBtn" class="btn yes">Continue</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="bgm.js"></script>
+</body>
+</html>

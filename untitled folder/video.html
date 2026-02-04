@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Video</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="video-only">
+  <script>window.__BGM_SHOULD_PLAY = false;</script>
+  <audio id="bgm" src="media/httpswwwyoutubecomwatchvhtvxxlodlya.mp3" loop></audio>
+  <main class="video-page">
+    <div class="video-row">
+      <a class="btn no nav side back" href="page2.html">Back</a>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <video
+            id="loveVideo"
+            src="media/copy_F6173D09-A374-455E-8461-92C0F75FD817.MOV"
+            autoplay
+            loop
+            playsinline
+            controls
+          ></video>
+        </div>
+      </div>
+
+      <a class="btn yes nav side next" href="map.html">Next</a>
+    </div>
+  </main>
+  <script src="bgm.js"></script>
+  <script>
+    const video = document.getElementById("loveVideo");
+    const bgm = document.getElementById("bgm");
+
+    // Try to autoplay with sound; if blocked, fall back to muted autoplay.
+    if (video) {
+      const attemptPlay = video.play();
+      if (attemptPlay && typeof attemptPlay.catch === "function") {
+        attemptPlay.catch(() => {
+          video.muted = true;
+          video.play().catch(() => {});
+        });
+      }
+
+      // Unmute on first user interaction.
+      const unmute = () => {
+        video.muted = false;
+        video.play().catch(() => {});
+        window.removeEventListener("pointerdown", unmute);
+      };
+      window.addEventListener("pointerdown", unmute);
+    }
+
+    if (video && bgm) {
+      video.addEventListener("play", () => {
+        window.__BGM_SHOULD_PLAY = false;
+        bgm.pause();
+      });
+      video.addEventListener("pause", () => {
+        window.__BGM_SHOULD_PLAY = true;
+        bgm.play().catch(() => {});
+      });
+      video.addEventListener("ended", () => {
+        window.__BGM_SHOULD_PLAY = true;
+        bgm.play().catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

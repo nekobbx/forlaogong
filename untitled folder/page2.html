@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Valentine's Day</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <audio id="bgm" src="media/httpswwwyoutubecomwatchvhtvxxlodlya.mp3" loop></audio>
+  <main class="card envelopes-page">
+    <p class="subtitle">Click any envelope to read the letter.</p>
+
+    <section class="basket">
+      <div class="envelope-grid">
+        <button class="envelope" data-letter="1">
+          <span class="stamp">1</span>
+          <span class="flap"></span>
+        </button>
+        <button class="envelope" data-letter="2">
+          <span class="stamp">2</span>
+          <span class="flap"></span>
+        </button>
+        <button class="envelope" data-letter="3">
+          <span class="stamp">3</span>
+          <span class="flap"></span>
+        </button>
+        <button class="envelope" data-letter="4">
+          <span class="stamp">4</span>
+          <span class="flap"></span>
+        </button>
+        <button class="envelope" data-letter="5">
+          <span class="stamp">5</span>
+          <span class="flap"></span>
+        </button>
+        <button class="envelope" data-letter="6">
+          <span class="stamp">6</span>
+          <span class="flap"></span>
+        </button>
+        <button class="envelope" data-letter="7">
+          <span class="stamp">7</span>
+          <span class="flap"></span>
+        </button>
+        <button class="envelope" data-letter="8">
+          <span class="stamp">8</span>
+          <span class="flap"></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="next-row">
+      <a class="btn yes next" href="video.html">Next</a>
+    </div>
+  </main>
+
+  <div class="letter-modal" id="letterModal" aria-hidden="true">
+    <div class="letter-overlay" role="dialog" aria-modal="true">
+      <button class="close" id="closeLetter" aria-label="Close letter">×</button>
+      <div class="envelope-hero" id="envelopeHero">
+        <span class="stamp" id="heroStamp"></span>
+        <span class="flap"></span>
+        <div class="letter-pop" id="letterSheet">
+          <div class="letter-text" id="letterText"></div>
+          <div class="polaroids" id="letterPhotos"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="letters.js"></script>
+  <script src="bgm.js"></script>
+</body>
+</html>
